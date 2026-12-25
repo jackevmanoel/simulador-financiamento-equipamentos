@@ -4,9 +4,12 @@ Demo online: https://jackevmanoel.github.io/simulador-financiamento-equipamentos
 
 Terceiro projeto de portfólio de Jackeliny Vieira: versão fictícia e
 independente de um sistema real que ela construiu para uma distribuidora
-de equipamentos de estética. Marca, equipamentos, valores, taxa, clientes
-e vendedores aqui são 100% inventados. O que se reproduz é o fluxo de
-trabalho, não a identidade nem os dados da empresa real.
+de equipamentos de estética. No sistema original, a análise integrava a
+API do Serasa: o resultado, aprovado ou não, aparecia na tela do vendedor
+e um e-mail detalhado chegava para a gestora. Marca, equipamentos,
+valores, taxa, clientes e vendedores aqui são 100% inventados. O que se
+reproduz é o fluxo de trabalho, não a identidade nem os dados da empresa
+real.
 
 ## O problema
 
@@ -39,9 +42,11 @@ Fluxo em quatro etapas, pensado para o celular do vendedor:
 
 ## Honestidade da simulação
 
-- **Nenhuma consulta real a bureau de crédito acontece.** O score é um
-  número fictício, determinístico por documento informado, só para
-  exercitar o motor de regras.
+- **Esta demo não consulta o Serasa.** A consulta real existia no sistema
+  original, integrada à API do Serasa. Aqui, regras simuladas e um score
+  determinístico por documento informado ocupam o lugar da consulta, só
+  para reproduzir o fluxo publicamente: consulta real exige contrato,
+  credencial e consentimento de quem é consultado.
 - **Nenhum e-mail real é enviado.** O e-mail da gestora aparece como
   prévia na tela e fica registrado numa fila simulada.
 - **Upload de documentos é simulado**: só o nome do arquivo é registrado,
@@ -142,7 +147,8 @@ já aprovada pela gestora.
 - Snapshot da simulação registrada: se a política mudar amanhã, a
   simulação antiga continua mostrando os números e motivos originais.
 - Documento do cliente nunca é gravado inteiro: só a forma mascarada e o
-  score fictício derivado dele.
+  score simulado derivado dele, no lugar do retorno que a consulta ao
+  Serasa devolvia no sistema original.
 - Entrada mínima validada nos dois lados, com erro junto do campo no
   front e resposta 400 com motivos na API.
 - A régua de parcelas no resumo mostra carência e prazo de forma visual,
@@ -155,8 +161,8 @@ já aprovada pela gestora.
   desta demonstração; a API em memória e a demo foram validadas. O CI
   gera o client do Prisma e compila tudo.
 - Autenticação real de vendedor e gestora, envio real de e-mail por fila
-  com provedor, upload real de documentos com armazenamento seguro e
-  integração real com bureau são os passos naturais de produção, fora do
-  escopo honesto desta demo.
+  com provedor, upload real de documentos com armazenamento seguro e a
+  integração com a API do Serasa, como existia no sistema original, são os
+  passos naturais de produção, fora do escopo honesto desta demo pública.
 - Tabela de amortização parcela a parcela e exportação da proposta em
   PDF são evoluções naturais do fluxo do vendedor.
