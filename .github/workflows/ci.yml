@@ -1,0 +1,21 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Gerar client do Prisma
+        env:
+          # Valor fictício: o generate só lê o schema, não conecta no banco.
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+        run: npm run db:generate
+      - run: npm test
+      - run: npm run build
