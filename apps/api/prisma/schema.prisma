@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Equipment {
+  id             String @id
+  code           String @unique
+  name           String
+  category       String
+  suggestedPrice Float
+  blurb          String
+}
+
+model Simulation {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  sellerEmail   String
+  sellerName    String
+  // Snapshots em JSON: termos, itens calculados, totais, cliente e
+  // resultado da análise simulada ficam congelados como foram gerados.
+  terms         Json
+  items         Json
+  totals        Json
+  client        Json
+  credit        Json
+  managerStatus String   @default("aguardando")
+  managerNote   String   @default("")
+  createdAt     DateTime @default(now())
+  emails        EmailQueue[]
+
+  @@index([sellerEmail])
+}
+
+model EmailQueue {
+  id             String     @id @default(cuid())
+  simulationId   String
+  simulation     Simulation @relation(fields: [simulationId], references: [id])
+  simulationCode String
+  to             String
+  subject        String
+  body           String
+  status         String     @default("fila_simulada")
+  createdAt      DateTime   @default(now())
+}
