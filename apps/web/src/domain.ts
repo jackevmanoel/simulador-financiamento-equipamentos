@@ -2,10 +2,11 @@
 // Sem framework, sem banco: as mesmas regras rodam na API, nos testes
 // e, espelhadas, na camada fictícia da demo estática.
 //
-// HONESTIDADE DA SIMULAÇÃO: nenhuma consulta real a bureau de crédito
-// acontece aqui. O "score" é um número fictício derivado de forma
+// HONESTIDADE DA SIMULAÇÃO: no sistema original, a análise consultava
+// o Serasa via API. Nesta demo pública nenhuma consulta ao Serasa
+// acontece: o "score" é um número simulado derivado de forma
 // determinística do documento informado, só para exercitar o motor de
-// regras. Nenhum e-mail real é enviado: o e-mail da gestora é gerado
+// regras no lugar da consulta real. Nenhum e-mail real é enviado: o e-mail da gestora é gerado
 // como prévia e registrado numa fila simulada.
 
 export interface Equipment {
@@ -441,7 +442,7 @@ export function buildManagerEmail(
     `Total pago ao fim do contrato: ${brl(simulation.totals.totalPaid)}`,
     "",
     `Resultado da análise simulada: ${decisionLabel[simulation.credit.decision]}`,
-    `Score simulado: ${simulation.credit.simulatedScore} (fictício, sem consulta a bureau)`,
+    `Score simulado nesta demo: ${simulation.credit.simulatedScore} (sem consulta ao Serasa; no sistema original, a consulta era via API do Serasa)`,
     `Comprometimento de renda: ${Math.round(simulation.credit.commitmentRatio * 1000) / 10}%`,
     "",
     "Motivos:"

@@ -339,8 +339,10 @@ export default function App() {
 
       <main>
         <p className="demo-note">
-          Demonstração com dados 100% fictícios. A análise de crédito é
-          simulada por regras, sem consulta real a bureau, e nenhum e-mail
+          Demonstração com dados 100% fictícios. No sistema original, a
+          análise consultava o Serasa via API e o resultado aparecia para o
+          vendedor, com e-mail detalhado para a gestora. Nesta demo, regras
+          simuladas ocupam o lugar da consulta ao Serasa e nenhum e-mail
           real é enviado: a gestora recebe uma prévia na fila simulada.
           {isDemo ? " Nesta demo, tudo fica salvo só no seu navegador." : ""}
         </p>
@@ -666,8 +668,8 @@ export default function App() {
                       inputMode="numeric"
                     />
                     <span className="hint">
-                      Usado só para derivar o score fictício. Nada é
-                      consultado fora daqui.
+                      Nesta demo, usado só para derivar o score simulado.
+                      O Serasa não é consultado aqui.
                     </span>
                   </label>
                   <label>
@@ -747,7 +749,8 @@ export default function App() {
                 <div className={`stamp stamp-${result.credit.decision}`}>
                   <span>{decisionLabel[result.credit.decision]}</span>
                   <small>
-                    Análise simulada {result.code} · score fictício{" "}
+                    Análise simulada nesta demo {result.code} · score
+                    simulado{" "}
                     {result.credit.simulatedScore}
                   </small>
                 </div>
